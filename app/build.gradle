@@ -1,5 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
+    // [Rubrica 1] Aplica el plugin de Google Services
+    id 'com.google.gms.google-services'
 }
 
 android {
@@ -36,6 +38,15 @@ dependencies {
     implementation libs.appcompat
     implementation libs.constraintlayout
     implementation libs.material
+
+    // [Rubrica 3] RecyclerView y CardView para la lista
+    implementation 'androidx.recyclerview:recyclerview:1.4.0'
+    implementation 'androidx.cardview:cardview:1.0.0'
+
+    // [Rubrica 1] Firebase BoM + Cloud Firestore
+    implementation platform('com.google.firebase:firebase-bom:34.6.0')
+    implementation 'com.google.firebase:firebase-firestore'
+
     testImplementation libs.junit
     androidTestImplementation libs.espresso.core
     androidTestImplementation libs.ext.junit
